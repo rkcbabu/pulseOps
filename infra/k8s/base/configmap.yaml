@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: probe-config
+data:
+  PULSEOPS_DEFAULT_TARGET: "https://learnings.rkchaulagain.com.np/api/health"
+  PULSEOPS_TIMEOUT_MS: "3000"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/pulseops"
+  SPRING_DATASOURCE_USERNAME: "pulseops"
+  SPRING_DATA_REDIS_HOST: "redis"
+  SPRING_DATA_REDIS_PORT: "6379"
+  PULSEOPS_S3_ENDPOINT: "http://minio:9000"
+  PULSEOPS_S3_BUCKET: "pulseops-snapshots"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4318/v1/traces"

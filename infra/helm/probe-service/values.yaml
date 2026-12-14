@@ -1,0 +1,22 @@
+replicaCount: 1
+
+image:
+  repository: pulseops/probe
+  tag: v3
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+config:
+  defaultTarget: "https://learnings.rkchaulagain.com.np/api/health"
+  timeoutMs: "3000"
+
+resources:
+  requests:
+    memory: "192Mi"
+    cpu: "100m"
+  limits:
+    memory: "320Mi"
+    cpu: "500m"

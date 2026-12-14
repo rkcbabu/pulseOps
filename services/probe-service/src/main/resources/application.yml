@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: probe-service
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/pulseops}
+    username: ${SPRING_DATASOURCE_USERNAME:pulseops}
+    password: ${SPRING_DATASOURCE_PASSWORD:pulseops-dev-pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,circuitbreakers
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+pulseops:
+  default-target: ${PULSEOPS_DEFAULT_TARGET:https://learnings.rkchaulagain.com.np/api/health}
+  timeout-ms: ${PULSEOPS_TIMEOUT_MS:3000}
+  s3:
+    endpoint: ${PULSEOPS_S3_ENDPOINT:http://localhost:9000}
+    access-key: ${PULSEOPS_S3_ACCESS_KEY:minioadmin}
+    secret-key: ${PULSEOPS_S3_SECRET_KEY:minioadmin-dev}
+    bucket: ${PULSEOPS_S3_BUCKET:pulseops-snapshots}
+resilience4j:
+  circuitbreaker:
+    instances:
+      probeTarget:
+        slidingWindowSize: 6
+        minimumNumberOfCalls: 4
+        failureRateThreshold: 50
+        waitDurationInOpenState: 15s
+        permittedNumberOfCallsInHalfOpenState: 2
+  bulkhead:
+    instances:
+      probeBulkhead:
+        maxConcurrentCalls: 5
+        maxWaitDuration: 50ms
+            

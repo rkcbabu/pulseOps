@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pulseops
+resources:
+  - ../../base
+images:
+  - name: pulseops/probe
+    newName: docker.io/pulseops/probe
+    newTag: v3-arm64
+patches:
+  - target:
+      kind: Deployment
+      name: probe-service
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
+  - target:
+      kind: Service
+      name: probe-service
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30880

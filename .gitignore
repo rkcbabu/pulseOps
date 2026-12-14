@@ -1,0 +1,9 @@
+target/
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.terraform/
+*.tfstate
+*.tfstate.*
